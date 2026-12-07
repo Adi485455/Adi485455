@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Aditya Turkunde profile">
+<defs>
+  <radialGradient id="hb" cx="16%" cy="0%" r="58%"><stop offset="0" stop-color="#3880ff" stop-opacity=".46"/><stop offset="1" stop-color="#3880ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hg" cx="85%" cy="35%" r="50%"><stop offset="0" stop-color="#22d388" stop-opacity=".26"/><stop offset="1" stop-color="#22d388" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hv" cx="55%" cy="105%" r="56%"><stop offset="0" stop-color="#9a58ff" stop-opacity=".38"/><stop offset="1" stop-color="#9a58ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70b2ff" stop-opacity=".85"/><stop offset=".5" stop-color="#3a63a8" stop-opacity=".45"/><stop offset="1" stop-color="#9a58ff" stop-opacity=".75"/></linearGradient>
+  <filter id="hglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .sans{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+</style>
+
+  <rect x="1" y="1" width="898" height="238" rx="26" fill="#080e18" stroke="url(#hedge)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="238" rx="26" fill="url(#hb)"/>
+  <rect x="1" y="1" width="898" height="238" rx="26" fill="url(#hg)"/>
+  <rect x="1" y="1" width="898" height="238" rx="26" fill="url(#hv)"/>
+  <rect x="18" y="18" width="864" height="204" rx="18" fill="#060a12" fill-opacity=".84" stroke="#4a80d4" stroke-opacity=".38"/>
+  <circle cx="108" cy="120" r="56" fill="#0b111c" stroke="#5ba4ff" stroke-width="3" filter="url(#hglow)"/>
+  <clipPath id="avc"><circle cx="108" cy="120" r="50"/></clipPath>
+  <g clip-path="url(#avc)" transform="translate(58,70) scale(1.43)">
+    <rect width="70" height="70" fill="#f6f4ee"/>
+    <g fill="#d4a95a">
+      <rect x="10" y="12" width="12" height="12"/><rect x="48" y="12" width="12" height="12"/>
+      <rect x="22" y="24" width="12" height="12"/><rect x="34" y="24" width="14" height="12"/>
+      <rect x="10" y="36" width="12" height="12"/><rect x="28" y="36" width="14" height="14"/><rect x="48" y="36" width="12" height="12"/>
+      <rect x="22" y="48" width="12" height="12"/><rect x="42" y="50" width="18" height="10"/>
+    </g>
+  </g>
+  <text x="196" y="68" class="mono" font-size="12" font-weight="700" letter-spacing="4" fill="#8ba2c2">@adi485455</text>
+  <path d="M325 65 Q400 50 475 68" fill="none" stroke="#5ba4ff" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="196" y="114" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#ffffff">Aditya Turkunde</text>
+  <text x="196" y="142" class="sans" font-size="14" fill="#c4d1e3">404: bio not found. Try curl -s aditya/skills. | Backend + AI systems |…</text>
+  <rect x="196" y="164" width="104" height="32" rx="16" fill="#0a111d" stroke="#3d6cb8"/><text x="248" y="184" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">Agentic AI</text><rect x="309" y="164" width="150.8" height="32" rx="16" fill="#0a111d" stroke="#3d6cb8"/><text x="384.4" y="184" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">Machine Learning</text><rect x="468.8" y="164" width="143" height="32" rx="16" fill="#0a111d" stroke="#3d6cb8"/><text x="540.3" y="184" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">iOS Development</text><rect x="620.8" y="164" width="96.2" height="32" rx="16" fill="#0a111d" stroke="#3d6cb8"/><text x="668.9" y="184" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">Front-End</text>
+  <rect x="706" y="66" width="150" height="108" rx="18" fill="#091a16" fill-opacity=".85" stroke="#4ade80" stroke-opacity=".45"/>
+  <circle cx="732" cy="96" r="4" fill="#4ade80" filter="url(#hglow)"/>
+  <text x="744" y="100" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#4ade80">OPEN TO ROLES</text>
+  <text x="781" y="132" class="sans" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">SWE · AI</text>
+  <text x="781" y="154" class="mono" font-size="11" fill="#9db0ca" text-anchor="middle">CSE '27 · Pune</text>
+</svg>

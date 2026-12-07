@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Featured Projects">
+<defs>
+  <radialGradient id="pb" cx="16%" cy="0%" r="58%"><stop offset="0" stop-color="#3880ff" stop-opacity=".46"/><stop offset="1" stop-color="#3880ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pg" cx="85%" cy="35%" r="50%"><stop offset="0" stop-color="#22d388" stop-opacity=".26"/><stop offset="1" stop-color="#22d388" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pv" cx="55%" cy="105%" r="56%"><stop offset="0" stop-color="#9a58ff" stop-opacity=".38"/><stop offset="1" stop-color="#9a58ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70b2ff" stop-opacity=".85"/><stop offset=".5" stop-color="#3a63a8" stop-opacity=".45"/><stop offset="1" stop-color="#9a58ff" stop-opacity=".75"/></linearGradient>
+  <filter id="pglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .sans{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+</style>
+
+  <rect x="1" y="1" width="898" height="428" rx="26" fill="#080e18" stroke="url(#pedge)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="428" rx="26" fill="url(#pb)"/>
+  <rect x="1" y="1" width="898" height="428" rx="26" fill="url(#pg)"/>
+  <rect x="1" y="1" width="898" height="428" rx="26" fill="url(#pv)"/>
+  <rect x="18" y="18" width="864" height="394" rx="18" fill="#060a12" fill-opacity=".84" stroke="#4a80d4" stroke-opacity=".38"/>
+  <text x="42" y="60" class="mono" font-size="15" font-weight="700" letter-spacing="3" fill="#5ba4ff" filter="url(#pglow)">PINNED.PROJECTS</text>
+  <text x="220" y="60" class="mono" font-size="13" fill="#7c8ea8">./projects.sh --pinned</text>
+  <text x="858" y="60" class="mono" font-size="13" fill="#9db0ca" text-anchor="end">4 pinned</text>
+  <line x1="42" y1="74" x2="858" y2="74" stroke="#5ba4ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <g transform="translate(42,96)">
+      <rect width="400" height="138" rx="14" fill="#080d16" stroke="#3a66ab" stroke-opacity=".6"/>
+      <rect width="400" height="30" rx="14" fill="#0d1626"/>
+      <rect y="16" width="400" height="14" fill="#0d1626"/>
+      <line x1="0" y1="30" x2="400" y2="30" stroke="#3a66ab" stroke-opacity=".35"/>
+      <text x="14" y="19" class="mono" font-size="11" fill="#9eb3cf">• cognitive-memory-hackathon</text>
+      <circle cx="384" cy="15" r="4.5" fill="#5a6678"/>
+      <text x="16" y="58" class="mono" font-size="15" font-weight="700" fill="#ffffff">cognitive-memory-hackath…<tspan fill="#5ba4ff">_</tspan></text>
+      <text x="16" y="78" class="mono" font-size="11.5" fill="#9fb0c6">Long term memory context for the LLM&#39;s …</text>
+      <rect x="16" y="92" width="67" height="22" rx="11" fill="#11223d" stroke="#3b6ab5"/>
+      <text x="27" y="107" class="mono" font-size="11" fill="#84b8ff">Python</text>
+      <text x="16" y="128" class="mono" font-size="11" fill="#8294ad"><tspan fill="#ff7a45">★</tspan> 0  updated 1mo ago</text>
+      <g transform="translate(348,82)">
+        <circle r="28" fill="none" stroke="#1e2d45" stroke-width="7"/>
+        <circle r="28" fill="none" stroke="#3572A5" stroke-width="7" stroke-dasharray="175.93" stroke-dashoffset="0.0" transform="rotate(-90)" filter="url(#pglow)"/>
+        <text y="5" class="mono" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">100%</text>
+      </g>
+    </g>
+<g transform="translate(458,96)">
+      <rect width="400" height="138" rx="14" fill="#080d16" stroke="#3a66ab" stroke-opacity=".6"/>
+      <rect width="400" height="30" rx="14" fill="#0d1626"/>
+      <rect y="16" width="400" height="14" fill="#0d1626"/>
+      <line x1="0" y1="30" x2="400" y2="30" stroke="#3a66ab" stroke-opacity=".35"/>
+      <text x="14" y="19" class="mono" font-size="11" fill="#9eb3cf">• llm-inference-gateway</text>
+      <circle cx="384" cy="15" r="4.5" fill="#5a6678"/>
+      <text x="16" y="58" class="mono" font-size="15" font-weight="700" fill="#ffffff">llm-inference-gateway<tspan fill="#5ba4ff">_</tspan></text>
+      <text x="16" y="78" class="mono" font-size="11.5" fill="#9fb0c6">A lightweight LLM inference gateway bui…</text>
+      <rect x="16" y="92" width="67" height="22" rx="11" fill="#11223d" stroke="#3b6ab5"/>
+      <text x="27" y="107" class="mono" font-size="11" fill="#84b8ff">Python</text>
+      <text x="16" y="128" class="mono" font-size="11" fill="#8294ad"><tspan fill="#ff7a45">★</tspan> 0  updated 1mo ago</text>
+      <g transform="translate(348,82)">
+        <circle r="28" fill="none" stroke="#1e2d45" stroke-width="7"/>
+        <circle r="28" fill="none" stroke="#3572A5" stroke-width="7" stroke-dasharray="175.93" stroke-dashoffset="0.0" transform="rotate(-90)" filter="url(#pglow)"/>
+        <text y="5" class="mono" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">100%</text>
+      </g>
+    </g>
+<g transform="translate(42,250)">
+      <rect width="400" height="138" rx="14" fill="#080d16" stroke="#3a66ab" stroke-opacity=".6"/>
+      <rect width="400" height="30" rx="14" fill="#0d1626"/>
+      <rect y="16" width="400" height="14" fill="#0d1626"/>
+      <line x1="0" y1="30" x2="400" y2="30" stroke="#3a66ab" stroke-opacity=".35"/>
+      <text x="14" y="19" class="mono" font-size="11" fill="#9eb3cf">• OBSDT</text>
+      <circle cx="384" cy="15" r="4.5" fill="#5a6678"/>
+      <text x="16" y="58" class="mono" font-size="15" font-weight="700" fill="#ffffff">OBSDT<tspan fill="#5ba4ff">_</tspan></text>
+      <text x="16" y="78" class="mono" font-size="11.5" fill="#9fb0c6">Object Detection App For Visually Impai…</text>
+      <rect x="16" y="92" width="60" height="22" rx="11" fill="#11223d" stroke="#3b6ab5"/>
+      <text x="27" y="107" class="mono" font-size="11" fill="#84b8ff">Swift</text>
+      <text x="16" y="128" class="mono" font-size="11" fill="#8294ad"><tspan fill="#ff7a45">★</tspan> 0  updated 6mo ago</text>
+      <g transform="translate(348,82)">
+        <circle r="28" fill="none" stroke="#1e2d45" stroke-width="7"/>
+        <circle r="28" fill="none" stroke="#F05138" stroke-width="7" stroke-dasharray="175.93" stroke-dashoffset="56.3" transform="rotate(-90)" filter="url(#pglow)"/>
+        <text y="5" class="mono" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">68%</text>
+      </g>
+    </g>
+<g transform="translate(458,250)">
+      <rect width="400" height="138" rx="14" fill="#080d16" stroke="#3a66ab" stroke-opacity=".6"/>
+      <rect width="400" height="30" rx="14" fill="#0d1626"/>
+      <rect y="16" width="400" height="14" fill="#0d1626"/>
+      <line x1="0" y1="30" x2="400" y2="30" stroke="#3a66ab" stroke-opacity=".35"/>
+      <text x="14" y="19" class="mono" font-size="11" fill="#9eb3cf">• MNIST-NeuralNetwork-FromScratch</text>
+      <circle cx="384" cy="15" r="4.5" fill="#5a6678"/>
+      <text x="16" y="58" class="mono" font-size="15" font-weight="700" fill="#ffffff">MNIST-NeuralNetwork-From…<tspan fill="#5ba4ff">_</tspan></text>
+      <text x="16" y="78" class="mono" font-size="11.5" fill="#9fb0c6">Built a neural network from scratch in …</text>
+      <rect x="16" y="92" width="142" height="22" rx="11" fill="#11223d" stroke="#3b6ab5"/>
+      <text x="27" y="107" class="mono" font-size="11" fill="#84b8ff">Jupyter Notebook</text>
+      <text x="16" y="128" class="mono" font-size="11" fill="#8294ad"><tspan fill="#ff7a45">★</tspan> 0  updated 1y ago</text>
+      <g transform="translate(348,82)">
+        <circle r="28" fill="none" stroke="#1e2d45" stroke-width="7"/>
+        <circle r="28" fill="none" stroke="#DA5B0B" stroke-width="7" stroke-dasharray="175.93" stroke-dashoffset="0.0" transform="rotate(-90)" filter="url(#pglow)"/>
+        <text y="5" class="mono" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">100%</text>
+      </g>
+    </g>
+</svg>
