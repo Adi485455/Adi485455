@@ -1,0 +1,608 @@
+<title>Aditya Turkunde</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column of glass panels (identity, projects, a flyable contribution grid, stats, link).
+   Single dark look by choice; every colour is a token on :root. */
+:root{
+  --bg:#080b0e; --panel:#0c1117; --well:#070a0e; --ink:#f1f5f9; --mute:#8a98aa; --soft:#b4bfcd;
+  --line:#2b4a7d; --blue:#5b9cff; --cyan:#4fd1e8; --violet:#a06bff; --green:#4ade80; --orange:#e0742f;
+  --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--display);
+  padding-block:32px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:28px}
+.glass{
+  position:relative;border:1px solid var(--line);border-radius:30px;padding:36px;min-width:0;
+  background:
+    radial-gradient(520px 220px at 18% 0%,rgba(70,120,230,.30),transparent 70%),
+    radial-gradient(520px 240px at 82% 45%,rgba(60,180,100,.13),transparent 70%),
+    radial-gradient(560px 200px at 60% 100%,rgba(130,80,220,.20),transparent 70%),
+    var(--panel);
+}
+.inner{border:1px solid var(--line);border-radius:26px;background:rgba(5,8,12,.72);padding:28px;min-width:0}
+@media(max-width:620px){.glass{padding:14px;border-radius:22px}.inner{padding:18px;border-radius:18px}}
+
+/* identity */
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.avatar{flex:0 0 auto;width:152px;height:152px;border-radius:50%;border:3px solid #4a82d8;padding:5px;background:#0c1117;transition:transform .4s}
+.avatar:hover{transform:rotate(-6deg) scale(1.04)}
+.avatar svg{display:block;width:100%;height:100%;border-radius:50%}
+.who{flex:1 1 300px;min-width:0}
+.handle{font:700 13px var(--mono);letter-spacing:.32em;color:#5f7089;overflow-wrap:anywhere}
+h1{font:700 clamp(36px,7.4vw,60px)/1.05 var(--display);letter-spacing:-.04em;margin:6px 0 10px;text-wrap:balance}
+.bio{color:var(--soft);font-size:clamp(14px,2.3vw,19px);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 26px;font-weight:700;background:#0a0f16;transition:transform .2s,border-color .2s,background .2s}
+.chip:hover{border-color:var(--blue);background:#0e1828;transform:translateY(-2px)}
+.stars{flex:0 0 auto;margin-left:auto;text-align:center;min-width:130px}
+.stars b{display:block;font:700 56px/1 var(--display);color:var(--blue)}
+.stars span{font:700 12px var(--mono);letter-spacing:.3em;color:#9aa8bb}
+
+/* section heads */
+.phead{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:26px;border-bottom:2px solid;border-image:linear-gradient(90deg,var(--blue),rgba(74,222,128,.45),transparent) 1}
+.phead h2{font:700 17px var(--mono);letter-spacing:.2em;color:var(--blue);margin:0}
+.phead code{font:14px var(--mono);color:var(--mute)}
+.phead .n{margin-left:auto;font:14px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* projects */
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}}
+.proj{position:relative;display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:18px;background:#080b10;overflow:hidden;transition:transform .2s,border-color .2s}
+.proj::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(230px circle at var(--mx,50%) var(--my,0%),rgba(90,150,255,.22),transparent 70%)}
+.proj:hover::before{opacity:1}
+.proj:hover,.proj:focus-visible{transform:translateY(-3px);border-color:var(--blue)}
+.proj:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0b1220;font:13px var(--mono);color:#a9b6c8}
+.pbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pbar i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#59616c}
+.pbody{display:flex;gap:14px;align-items:center;padding:20px 22px 16px}
+.ptext{flex:1;min-width:0}
+.pname{font:700 21px var(--mono);margin:0 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cur{color:var(--blue);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pdesc{font:14px/1.5 var(--mono);color:#9fabbb;margin:0 0 14px}
+.lang{display:inline-block;border:1px solid var(--line);background:#0e1a30;color:#79adff;border-radius:999px;padding:3px 14px;font:13px var(--mono)}
+.meta{font:13px var(--mono);color:#8493a7;margin-top:14px}
+.meta s{color:var(--orange);text-decoration:none;margin-right:8px}
+.ring{flex:0 0 auto;width:92px;height:92px}
+.ring circle{fill:none;stroke-width:9}
+.ring .arc{stroke-dasharray:251.33;stroke-dashoffset:var(--off,0);transform:rotate(-90deg);transform-origin:50% 50%;animation:ring 1.2s .2s ease-out both}
+.ring text{font:700 16px var(--mono);fill:#fff}
+@keyframes ring{from{stroke-dashoffset:251.33}}
+
+/* arena */
+.stage{position:relative;border:1px solid #18222e;border-radius:20px;background:var(--well);overflow:hidden;transition:border-color .2s}
+.stage:focus-within{border-color:var(--blue)}
+#arena{display:block;width:100%;touch-action:none;outline:none}
+#tip{position:absolute;pointer-events:none;background:#0d1218;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:12px var(--mono);white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.btn{font:700 13px var(--mono);color:var(--ink);background:#0a0f16;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.btn:hover{border-color:var(--blue);background:#0e1828}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn[aria-pressed="true"]{background:#12306a;border-color:var(--blue)}
+.hint{font:12px/1.5 var(--mono);color:var(--mute);flex:1 1 260px;min-width:0}
+
+/* stats */
+.sig h2{font:700 clamp(30px,5vw,44px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 6px}
+.sig p{margin:0 0 22px;font:700 14px var(--mono);letter-spacing:.14em;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid var(--line);border-radius:22px;background:#080b10;padding:22px 24px;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:currentColor}
+.stat .lab{font:700 13px var(--mono);letter-spacing:.2em;color:#9aa8bb;text-transform:none}
+.stat b{display:block;font:700 clamp(40px,6vw,56px)/1.1 var(--display);letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:#232a33;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:currentColor;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* link pill */
+.linkrow .inner{display:flex;justify-content:center;padding-block:40px}
+.pill{display:inline-flex;align-items:center;gap:14px;border:2px solid #6c7a92;border-radius:999px;padding:10px 30px 10px 12px;color:var(--ink);text-decoration:none;background:#0a0f16;transition:transform .2s,border-color .2s}
+.pill:hover{transform:translateY(-3px);border-color:var(--blue)}
+.pill:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pill .g{width:36px;height:36px;border-radius:50%;background:#1b222b;display:grid;place-items:center;font-weight:700}
+.pill small{display:block;font:700 12px var(--mono);letter-spacing:.18em;color:#9aa8bb}
+.pill strong{font:700 18px var(--display)}
+
+@media(prefers-reduced-motion:reduce){
+  .cur,.ring .arc{animation:none}
+  .proj,.chip,.stat,.pill,.avatar{transition:none}
+}
+</style>
+
+<main class="wrap">
+
+  <section class="glass" aria-label="Profile">
+    <div class="inner">
+      <div class="hero">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 70 70"><rect width="70" height="70" fill="#f6f4ee"/>
+            <g fill="#d4a95a">
+              <rect x="10" y="12" width="12" height="12"/><rect x="48" y="12" width="12" height="12"/>
+              <rect x="22" y="24" width="12" height="12"/><rect x="34" y="24" width="14" height="12"/>
+              <rect x="10" y="36" width="12" height="12"/><rect x="28" y="36" width="14" height="14"/><rect x="48" y="36" width="12" height="12"/>
+              <rect x="22" y="48" width="12" height="12"/><rect x="42" y="50" width="18" height="10"/>
+            </g></svg>
+        </div>
+        <div class="who">
+          <div class="handle" id="handle">@adi485455</div>
+          <h1 id="uname">Aditya Turkunde</h1>
+          <p class="bio" id="ubio">404: bio not found. Try curl -s aditya/skills. | Backend + AI systems | CSE '27</p>
+          <div class="chips" id="chips"><span class="chip">Python</span><span class="chip">Jupyter Notebook</span><span class="chip">Swift</span><span class="chip">HTML</span></div>
+        </div>
+        <div class="stars"><b id="heroStars">1</b><span>TOTAL STARS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass" aria-label="Projects">
+    <div class="phead"><h2>PROJECTS.LIST</h2><code>./projects.sh --all</code><span class="n" id="pcount">4 projects</span></div>
+    <div class="plist" id="plist">
+
+      <a class="proj" href="https://github.com/Adi485455/Cognitive-Memory-for-LLM-Agents" target="_blank" rel="noopener">
+        <div class="pbar"><span>• Cognitive-Memory-for-LLM-Agents</span><i></i></div>
+        <div class="pbody"><div class="ptext">
+          <h3 class="pname">Cognitive-Memory-for-LLM-Ag… <span class="cur">_</span></h3>
+          <p class="pdesc">A cognitive memory system that gives LLMs long-term memory, with quick and long-term access.</p>
+          <span class="lang">Python</span>
+          <div class="meta"><s>★</s>0 &nbsp;updated 1mo ago</div></div>
+          <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="100%"><circle cx="50" cy="50" r="40" stroke="#3f6ea8"/><circle class="arc" cx="50" cy="50" r="40" stroke="#4a7fba" style="--off:0"/><text x="50" y="55" text-anchor="middle">100%</text></svg>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/Adi485455/llm-inference-gateway" target="_blank" rel="noopener">
+        <div class="pbar"><span>• llm-inference-gateway</span><i></i></div>
+        <div class="pbody"><div class="ptext">
+          <h3 class="pname">llm-inference-gateway <span class="cur">_</span></h3>
+          <p class="pdesc">A lightweight LLM inference gateway built with FastAPI, with caching and request management.</p>
+          <span class="lang">Python</span>
+          <div class="meta"><s>★</s>0 &nbsp;updated 1mo ago</div></div>
+          <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="100%"><circle cx="50" cy="50" r="40" stroke="#3f6ea8"/><circle class="arc" cx="50" cy="50" r="40" stroke="#4a7fba" style="--off:0"/><text x="50" y="55" text-anchor="middle">100%</text></svg>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/Adi485455/OBSDT" target="_blank" rel="noopener">
+        <div class="pbar"><span>• OBSDT</span><i></i></div>
+        <div class="pbody"><div class="ptext">
+          <h3 class="pname">OBSDT <span class="cur">_</span></h3>
+          <p class="pdesc">Object Detection App For Visually Impaired</p>
+          <span class="lang">Swift</span>
+          <div class="meta"><s>★</s>0 &nbsp;updated 6mo ago</div></div>
+          <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="68%"><circle cx="50" cy="50" r="40" stroke="#3f6ea8"/><circle class="arc" cx="50" cy="50" r="40" stroke="#e0553d" style="--off:80.4"/><text x="50" y="55" text-anchor="middle">68%</text></svg>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/Adi485455/MNIST-NeuralNetwork-FromScratch" target="_blank" rel="noopener">
+        <div class="pbar"><span>• MNIST-NeuralNetwork-FromScratch</span><i></i></div>
+        <div class="pbody"><div class="ptext">
+          <h3 class="pname">MNIST-NeuralNetwork-Fro… <span class="cur">_</span></h3>
+          <p class="pdesc">Built a neural network from scratch in Python using NumPy to classify handwritten digits.</p>
+          <span class="lang">Jupyter Notebook</span>
+          <div class="meta"><s>★</s>0 &nbsp;updated 1y ago</div></div>
+          <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="100%"><circle cx="50" cy="50" r="40" stroke="#b9601f"/><circle class="arc" cx="50" cy="50" r="40" stroke="#d2691e" style="--off:0"/><text x="50" y="55" text-anchor="middle">100%</text></svg>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="glass" aria-label="Contribution grid game">
+    <div class="phead"><h2>CONTRIBUTIONS.GRID</h2><code>./fly.sh --rocket</code><span class="n" id="score">0 commits cleared</span></div>
+    <div class="stage">
+      <canvas id="arena" tabindex="0" aria-label="Contribution grid. Drag the rocket, press space to fire. Arrow keys move the rocket."></canvas>
+      <div id="tip" role="status" hidden></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="fire" type="button">Fire</button>
+      <button class="btn" id="auto" type="button" aria-pressed="false">Auto-fire: off</button>
+      <button class="btn" id="reset" type="button">Rebuild grid</button>
+      <span class="hint">Drag the rocket anywhere. Tap the grid to send it there and fire. On a keyboard, click the grid, then use arrows or WASD to move and Space to fire.</span>
+    </div>
+  </section>
+
+  <section class="glass sig" aria-label="Profile stats">
+    <div class="inner">
+      <h2>Profile Signal</h2>
+      <p>Live GitHub stats</p>
+      <div class="stats">
+        <div class="stat" style="color:var(--blue)"><span class="lab">Stars</span><b data-n="1" data-max="20" id="s-stars">1</b><div class="bar"><i data-w="5" style="width:5%"></i></div></div>
+        <div class="stat" style="color:var(--cyan)"><span class="lab">Contributions</span><b data-n="215" data-max="215" id="s-contrib">215</b><div class="bar"><i data-w="100" style="width:100%"></i></div></div>
+        <div class="stat" style="color:var(--violet)"><span class="lab">Repos</span><b data-n="21" data-max="200" id="repos">21</b><div class="bar"><i data-w="10" style="width:10%"></i></div></div>
+        <div class="stat" style="color:var(--green)"><span class="lab">Followers</span><b data-n="2" data-max="25" id="followers">2</b><div class="bar"><i data-w="8" style="width:8%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass linkrow" aria-label="Link">
+    <div class="inner">
+      <a class="pill" href="https://github.com/adi485455" target="_blank" rel="noopener">
+        <span class="g" aria-hidden="true">G</span>
+        <span><small>GitHub</small><strong>@adi485455</strong></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- project cards: glow follows the pointer ---------- */
+  document.getElementById('plist').addEventListener('pointermove', e => {
+    const el = e.target.closest('.proj'); if (!el) return;
+    const b = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  });
+
+  /* ---------- stats: count up when scrolled into view, live numbers when reachable ---------- */
+  const statNums = [...document.querySelectorAll('.stat b')];
+  function setStat(el, n) {
+    el.dataset.n = n; el.textContent = n;
+    const bar = el.parentElement.querySelector('.bar i');
+    const w = Math.max(4, Math.min(100, n / +el.dataset.max * 100));
+    bar.dataset.w = w; bar.style.width = w + '%';
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        statNums.forEach(el => {
+          const n = +el.dataset.n, bar = el.parentElement.querySelector('.bar i'), w = bar.dataset.w;
+          bar.style.width = '0%'; el.textContent = '0';
+          requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = w + '%'; }));
+          const t0 = performance.now();
+          (function tick(now) {
+            const p = Math.min(1, (now - t0) / 1000);
+            el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          })(t0);
+        });
+      });
+    }, { threshold: .4 });
+    io.observe(document.querySelector('.stats'));
+  }
+  try {
+    fetch('https://api.github.com/users/adi485455')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(u => {
+        setStat(document.getElementById('repos'), u.public_repos);
+        setStat(document.getElementById('followers'), u.followers);
+      }).catch(() => {});
+  } catch (_) {}
+
+  /* ---------- contribution grid you can fly a rocket over ---------- */
+  const cv = document.getElementById('arena'), ctx = cv.getContext('2d');
+  const tip = document.getElementById('tip'), scoreEl = document.getElementById('score');
+  const COLS = 36, ROWS = 7, FREE = 5, RESPAWN = 7000;
+  const COLORS = ['#131a21', '#1d4a2a', '#2c7a3c', '#47b055', '#79e07e'];
+
+  function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const rand = rng(485455);
+  const lv = [], ct = [], gone = [], born = [], dates = [];
+  let dataMode = false;
+  for (let c = 0; c < COLS; c++) { lv[c] = []; ct[c] = []; gone[c] = []; born[c] = []; dates[c] = []; }
+  function cellInit(c, k, l, n, d) { lv[c][k] = l; ct[c][k] = n; gone[c][k] = 0; born[c][k] = -1e9; dates[c][k] = d || ''; }
+  /* sample pattern, shown until real data loads */
+  for (let c = 0; c < COLS; c++) {
+    for (let k = 0; k < ROWS; k++) {
+      const d = .07 + .42 * Math.exp(-Math.pow((c - 19) / 8, 2)) + (c < 8 && k > 0 && k < 3 ? .08 : 0);
+      let l = 0;
+      if (rand() < d) l = 1 + Math.min(3, Math.floor(Math.pow(rand(), 1.7) * 4.4));
+      cellInit(c, k, l, l ? [0, 1 + (rand() * 2 | 0), 3 + (rand() * 2 | 0), 5 + (rand() * 3 | 0), 8 + (rand() * 6 | 0)][l] : 0, '');
+    }
+  }
+  const stars = Array.from({ length: 70 }, () => ({ x: rand(), y: rand(), p: rand() * 6.28 }));
+  const pulseCells = [];
+  function findPulse() {
+    pulseCells.length = 0;
+    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) if (lv[c][k] === 4 && pulseCells.length < 9) pulseCells.push([c, k]);
+  }
+  findPulse();
+  function fillData(weeks) {
+    const w = weeks.slice(-COLS), pad = COLS - w.length;
+    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) {
+      const day = (w[c - pad] || [])[k];
+      cellInit(c, k, day ? day.l : 0, day ? day.n : 0, day ? day.d : '');
+    }
+    dataMode = true; findPulse();
+  }
+
+  let W = 0, H = 0, P = 0, S = 0, L = 0, T = 0, dpr = 1;
+  const rocket = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, tilt: 0, size: 44 };
+  let bullets = [], parts = [], cleared = 0, lastShot = 0, auto = false, pending = false, pendingAt = 0;
+  let drag = null, hover = null, running = false, raf = 0, lastT = 0;
+  const keys = {};
+
+  function clampTarget() {
+    const h = rocket.size * .5;
+    rocket.tx = Math.max(h, Math.min(W - h, rocket.tx));
+    rocket.ty = Math.max(h, Math.min(H - h, rocket.ty));
+  }
+  function resize() {
+    const oldW = W, oldH = H;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; if (!W) return;
+    P = W / (COLS + 2); S = P * .78; L = P; T = P * .7;
+    H = Math.round(T + P * (ROWS + FREE));
+    cv.style.height = H + 'px';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rocket.size = Math.max(36, P * 2.4);
+    if (!oldW) { rocket.x = rocket.tx = W * .2; rocket.y = rocket.ty = H - P * 1.9; }
+    else { const fx = W / oldW, fy = H / oldH; rocket.x *= fx; rocket.tx *= fx; rocket.y *= fy; rocket.ty *= fy; }
+    clampTarget();
+    if (!running) draw(performance.now());
+  }
+
+  function fire() {
+    const now = performance.now();
+    if (now - lastShot < 70) return;
+    lastShot = now;
+    bullets.push({ x: rocket.x, y: rocket.y - rocket.size * .5, v: P * 40 });
+  }
+  function alive(c, k) { return lv[c][k] > 0 && !gone[c][k]; }
+  function burst(x, y, col) {
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * 6.28, s = P * (2 + Math.random() * 5);
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - P * 2, life: 1, col, sz: S * (.12 + Math.random() * .16) });
+    }
+  }
+  function resetGrid() {
+    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) if (lv[c][k] && gone[c][k]) { gone[c][k] = 0; born[c][k] = performance.now(); }
+    cleared = 0; scoreEl.textContent = '0 commits cleared';
+  }
+  function remaining() { let n = 0; for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) if (alive(c, k)) n++; return n; }
+
+  function step(dt, now) {
+    /* keyboard */
+    const sp = P * 24;
+    const dx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
+    const dy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
+    if (dx || dy) { rocket.tx += dx * sp * dt; rocket.ty += dy * sp * dt; clampTarget(); }
+    if (keys[' '] && now - lastShot > 140) fire();
+    if (auto && now - lastShot > 160) fire();
+    if (pending && (Math.abs(rocket.tx - rocket.x) < P * .6 || now - pendingAt > 900)) { fire(); pending = false; }
+
+    /* rocket eases toward its target */
+    const k = 1 - Math.exp(-dt * 14);
+    const mx = (rocket.tx - rocket.x) * k, my = (rocket.ty - rocket.y) * k;
+    rocket.x += mx; rocket.y += my;
+    rocket.vx = mx / dt; rocket.vy = my / dt;
+    const want = Math.max(-.5, Math.min(.5, rocket.vx / (P * 40)));
+    rocket.tilt += (want - rocket.tilt) * .2;
+
+    /* cells come back after a while */
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      if (gone[c][r] && now - gone[c][r] > RESPAWN) { gone[c][r] = 0; born[c][r] = now; }
+    }
+
+    /* bullets */
+    for (const b of bullets) {
+      const ny = b.y - b.v * dt, col = Math.floor((b.x - L) / P);
+      if (col >= 0 && col < COLS) {
+        for (let r = ROWS - 1; r >= 0; r--) {
+          const top = T + r * P, bot = top + S;
+          if (ny <= bot && b.y >= top && alive(col, r)) {
+            gone[col][r] = now; cleared += ct[col][r];
+            scoreEl.textContent = cleared + ' commits cleared';
+            burst(L + col * P + S / 2, top + S / 2, COLORS[lv[col][r]]);
+            b.dead = true;
+            if (remaining() === 0) setTimeout(resetGrid, 1400);
+            break;
+          }
+        }
+      }
+      b.y = ny;
+      if (ny < -20) b.dead = true;
+    }
+    bullets = bullets.filter(b => !b.dead);
+
+    /* particles */
+    for (const p of parts) { p.vy += P * 12 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.7; }
+    parts = parts.filter(p => p.life > 0);
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function drawRocket(now) {
+    const s = rocket.size;
+    ctx.save(); ctx.translate(rocket.x, rocket.y); ctx.rotate(rocket.tilt);
+    if (drag) { ctx.shadowColor = 'rgba(91,156,255,.8)'; ctx.shadowBlur = 18; }
+    const speed = Math.min(1, Math.hypot(rocket.vx, rocket.vy) / (P * 30));
+    const fl = s * (.26 + .09 * Math.sin(now / 40) + .25 * speed);
+    ctx.fillStyle = '#e8793a'; ctx.beginPath(); ctx.moveTo(-s * .09, s * .36); ctx.lineTo(0, s * .36 + fl); ctx.lineTo(s * .09, s * .36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f7c35b'; ctx.beginPath(); ctx.moveTo(-s * .045, s * .36); ctx.lineTo(0, s * .36 + fl * .55); ctx.lineTo(s * .045, s * .36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3b6fd6';
+    ctx.beginPath(); ctx.moveTo(-s * .15, s * .02); ctx.lineTo(-s * .36, s * .4); ctx.lineTo(-s * .12, s * .32); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s * .15, s * .02); ctx.lineTo(s * .36, s * .4); ctx.lineTo(s * .12, s * .32); ctx.closePath(); ctx.fill();
+    const g = ctx.createLinearGradient(-s * .17, 0, s * .17, 0); g.addColorStop(0, '#6aa6ff'); g.addColorStop(1, '#2f63c9');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -s * .5);
+    ctx.bezierCurveTo(s * .2, -s * .28, s * .19, s * .1, s * .14, s * .36); ctx.lineTo(-s * .14, s * .36);
+    ctx.bezierCurveTo(-s * .19, s * .1, -s * .2, -s * .28, 0, -s * .5); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e4efff'; ctx.beginPath(); ctx.arc(0, -s * .12, s * .075, 0, 6.3); ctx.fill();
+    ctx.fillStyle = '#c4622a'; ctx.fillRect(-s * .08, s * .34, s * .16, s * .05);
+    ctx.restore();
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = reduce ? .3 : .22 + .2 * Math.sin(now / 900 + s.p);
+      ctx.fillStyle = 'rgba(160,190,230,' + a + ')'; ctx.fillRect(s.x * W, s.y * H, 1.6, 1.6);
+    }
+    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) {
+      const x = L + c * P, y = T + k * P, l = lv[c][k];
+      let sc = 1, col = COLORS[0];
+      if (l && !gone[c][k]) { col = COLORS[l]; const t = Math.min(1, (now - born[c][k]) / 450); sc = .3 + .7 * (1 - Math.pow(1 - t, 3)); }
+      const sz = S * sc, off = (S - sz) / 2;
+      ctx.fillStyle = col; rr(x + off, y + off, sz, sz, sz * .22); ctx.fill();
+      if (l >= 3 && !gone[c][k] && sc === 1) { ctx.fillStyle = 'rgba(220,255,225,.55)'; ctx.fillRect(x + S / 2 - 1.5, y + S / 2 - 1.5, 3, 3); }
+      if (hover && hover.c === c && hover.k === k) { ctx.strokeStyle = 'rgba(160,200,255,.9)'; ctx.lineWidth = 1.5; rr(x - 1, y - 1, S + 2, S + 2, S * .26); ctx.stroke(); }
+    }
+    for (const [c, k] of pulseCells) {
+      if (!alive(c, k)) continue;
+      const ph = reduce ? .5 : (Math.sin(now / 500 + c) + 1) / 2;
+      ctx.strokeStyle = 'rgba(74,222,128,' + (.25 + .4 * ph) + ')'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(L + c * P + S / 2, T + k * P + S / 2, S * (.78 + .1 * ph), 0, 6.3); ctx.stroke();
+    }
+    ctx.lineCap = 'round';
+    for (const b of bullets) {
+      ctx.shadowColor = '#4fd1e8'; ctx.shadowBlur = 10; ctx.strokeStyle = '#a8f1ff'; ctx.lineWidth = Math.max(2.5, P * .12);
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x, b.y + P * .9); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    for (const p of parts) { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.sz, p.sz); }
+    ctx.globalAlpha = 1;
+    drawRocket(now);
+  }
+
+  function frame(now) {
+    const dt = Math.max(.001, Math.min(.05, (now - lastT) / 1000)); lastT = now;
+    step(dt, now); draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (running) return; running = true; lastT = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  /* pointer: drag the rocket, or tap the grid to send it there and fire */
+  function pt(e) { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
+  const overRocket = p => Math.hypot(p.x - rocket.x, p.y - rocket.y) < rocket.size * .75;
+  function cellAt(p) {
+    const c = Math.floor((p.x - L) / P), k = Math.floor((p.y - T) / P);
+    if (c < 0 || c >= COLS || k < 0 || k >= ROWS) return null;
+    if ((p.x - L) - c * P > S || (p.y - T) - k * P > S) return null;
+    return { c, k };
+  }
+  function hideTip() { tip.hidden = true; hover = null; }
+
+  cv.addEventListener('pointerdown', e => {
+    const p = pt(e); cv.focus({ preventScroll: true });
+    if (overRocket(p)) {
+      drag = { dx: rocket.x - p.x, dy: rocket.y - p.y };
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; hideTip();
+    } else {
+      rocket.tx = p.x; rocket.ty = Math.max(T + P * ROWS + rocket.size * .6, Math.min(H - rocket.size * .5, p.y));
+      clampTarget(); pending = true; pendingAt = performance.now();
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = pt(e);
+    if (drag) { rocket.tx = p.x + drag.dx; rocket.ty = p.y + drag.dy; clampTarget(); return; }
+    cv.style.cursor = overRocket(p) ? 'grab' : 'crosshair';
+    const h = cellAt(p);
+    if (!h) { hideTip(); return; }
+    hover = h;
+    const n = ct[h.c][h.k] * (gone[h.c][h.k] ? 0 : 1);
+    const ds = dates[h.c][h.k];
+    if (dataMode && !ds) { hideTip(); return; }
+    const d = ds ? new Date(ds + 'T00:00:00') : (() => { const t = new Date(); t.setDate(t.getDate() - (COLS * 7 - 1 - (h.c * 7 + h.k))); return t; })();
+    tip.textContent = (n ? n + ' contribution' + (n === 1 ? '' : 's') : 'No contributions') + ' on ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    tip.style.left = Math.max(90, Math.min(W - 90, L + h.c * P + S / 2)) + 'px';
+    tip.style.top = Math.max(26, T + h.k * P - 6) + 'px';
+    tip.hidden = false;
+  });
+  const endDrag = () => { drag = null; cv.style.cursor = 'crosshair'; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('pointerleave', () => { if (!drag) hideTip(); });
+
+  /* keyboard */
+  const KEYS = ['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's', ' '];
+  cv.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (!KEYS.includes(k)) return;
+    e.preventDefault(); keys[k] = true;
+    if (k === ' ' && !e.repeat) fire();
+  });
+  cv.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  cv.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+  /* buttons */
+  const autoBtn = document.getElementById('auto');
+  document.getElementById('fire').addEventListener('click', fire);
+  document.getElementById('reset').addEventListener('click', resetGrid);
+  autoBtn.addEventListener('click', () => {
+    auto = !auto; autoBtn.setAttribute('aria-pressed', auto);
+    autoBtn.textContent = 'Auto-fire: ' + (auto ? 'on' : 'off');
+  });
+
+  /* lifecycle: only animate while on screen */
+  resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv); else addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { es[0].isIntersecting ? start() : stop(); }, { threshold: .05 }).observe(cv);
+  } else start();
+
+  /* ---------- real data: written by the GitHub Action into data.json ---------- */
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function ago(iso) {
+    const d = Math.floor((Date.now() - new Date(iso)) / 864e5);
+    if (!(d >= 0)) return 'recently';
+    if (d < 1) return 'today';
+    if (d < 30) return d + 'd ago';
+    if (d < 365) return Math.floor(d / 30) + 'mo ago';
+    return Math.floor(d / 365) + 'y ago';
+  }
+  function card(r) {
+    const p = Math.max(0, Math.min(100, r.share ?? 100));
+    const off = (251.33 * (1 - p / 100)).toFixed(1);
+    const url = String(r.url).startsWith('https://github.com/') ? r.url : '#';
+    return '<a class="proj" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+      '<div class="pbar"><span>• ' + esc(r.name) + '</span><i></i></div>' +
+      '<div class="pbody"><div class="ptext"><h3 class="pname">' + esc(r.name) + ' <span class="cur">_</span></h3>' +
+      '<p class="pdesc">' + esc(r.description || 'No description yet.') + '</p>' +
+      (r.language ? '<span class="lang">' + esc(r.language) + '</span>' : '') +
+      '<div class="meta"><s>★</s>' + esc(r.stars) + ' &nbsp;updated ' + esc(ago(r.pushedAt)) + '</div></div>' +
+      '<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="' + p + '% ' + esc(r.language || '') + '">' +
+      '<circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,.14)"/>' +
+      '<circle class="arc" cx="50" cy="50" r="40" stroke="' + esc(r.color || '#4a7fba') + '" style="--off:' + off + '"/>' +
+      '<text x="50" y="55" text-anchor="middle">' + p + '%</text></svg></div></a>';
+  }
+  function applyData(d) {
+    const u = d.user;
+    document.getElementById('handle').textContent = '@' + u.login;
+    if (u.name) document.getElementById('uname').textContent = u.name;
+    if (u.bio) document.getElementById('ubio').textContent = u.bio;
+    if (d.languages && d.languages.length) {
+      const box = document.getElementById('chips'); box.textContent = '';
+      d.languages.forEach(l => { const e = document.createElement('span'); e.className = 'chip'; e.textContent = l; box.appendChild(e); });
+    }
+    document.getElementById('heroStars').textContent = u.stars;
+    setStat(document.getElementById('s-stars'), u.stars);
+    setStat(document.getElementById('s-contrib'), u.contributions);
+    setStat(document.getElementById('repos'), u.repos);
+    setStat(document.getElementById('followers'), u.followers);
+    if (d.repos && d.repos.length) {
+      document.getElementById('plist').innerHTML = d.repos.map(card).join('');
+      document.getElementById('pcount').textContent = d.repos.length + ' projects';
+    }
+    if (d.weeks && d.weeks.length) {
+      fillData(d.weeks); cleared = 0; scoreEl.textContent = '0 commits cleared';
+      if (!running) draw(performance.now());
+    }
+  }
+  function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()); }
+  getJSON('https://raw.githubusercontent.com/Adi485455/Adi485455/main/data.json')
+    .catch(() => getJSON('data.json'))
+    .then(applyData)
+    .catch(() => {});
+})();
+</script>
