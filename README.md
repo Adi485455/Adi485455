@@ -1,24 +1,26 @@
 <div align="center">
 
 <a href="https://adi485455.github.io/adi485455/">
-  <img src="./readme-banner.svg" alt="Aditya Turkunde: backend and AI systems. Click to fly the rocket." width="100%">
+  <img src="./assets/hero-card.svg" alt="Aditya Turkunde GitHub Profile" width="100%">
 </a>
 
-</div>
+<br/>
 
-### Projects
+<a href="https://adi485455.github.io/adi485455/">
+  <img src="./assets/projects-card.svg" alt="Featured Projects" width="100%">
+</a>
 
-<!-- PROJECTS:START -->
-| Project | What it is | Stack |
-| --- | --- | --- |
-| [Cognitive-Memory-for-LLM-Agents](https://github.com/Adi485455/Cognitive-Memory-for-LLM-Agents) | Cognitive memory system giving LLMs long-term memory | Python |
-| [llm-inference-gateway](https://github.com/Adi485455/llm-inference-gateway) | Lightweight LLM inference gateway built with FastAPI | Python |
-| [OBSDT](https://github.com/Adi485455/OBSDT) | Object detection app for visually impaired users | Swift |
-| [MNIST-NeuralNetwork-FromScratch](https://github.com/Adi485455/MNIST-NeuralNetwork-FromScratch) | Neural network from scratch in NumPy | Jupyter Notebook |
-<!-- PROJECTS:END -->
+<br/>
 
-<div align="center">
+<!-- GitHub blocks JavaScript inside README.md, so this animated SVG previews the arcade and clicks straight into the playable game -->
+<a href="https://adi485455.github.io/adi485455/">
+  <img src="./assets/game-banner.svg" alt="Click to play the interactive Commit Invaders game" width="100%">
+</a>
 
-[**Open the interactive profile**](https://adi485455.github.io/adi485455/)
+<br/>
+
+<a href="https://aditya-portfolio-swart.vercel.app">
+  <img src="./assets/stats-card.svg" alt="Engineering Snapshot — Open Portfolio" width="100%">
+</a>
 
 </div>
