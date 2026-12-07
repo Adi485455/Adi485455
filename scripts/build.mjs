@@ -8,7 +8,7 @@ const LOGIN = process.env.GH_USER || process.env.GITHUB_REPOSITORY_OWNER || 'Adi
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const FIXTURE = process.env.GH_FIXTURE;
 const TAGLINE = "404: bio not found. Try curl -s aditya/skills. | Backend + AI systems | CSE '27";
-const PAGES_URL = `https://${LOGIN.toLowerCase()}.github.io/${LOGIN.toLowerCase()}/`;
+const PAGES_URL = `https://${LOGIN.toLowerCase()}.github.io/${LOGIN}/`;
 const COLS = 36, ROWS = 7, MAX_PROJECTS = 4;
 
 const QUERY = `
