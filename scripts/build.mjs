@@ -14,7 +14,7 @@ const COLS = 36, ROWS = 7, MAX_PROJECTS = 4;
 const QUERY = `
 query($login: String!) {
   user(login: $login) {
-    login name bio
+    login name bio avatarUrl(size: 240)
     followers { totalCount }
     publicRepos: repositories(privacy: PUBLIC) { totalCount }
     repos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false, first: 100,
@@ -102,6 +102,7 @@ function normalize(raw) {
   return {
     user: {
       login: u.login, name: u.name || u.login, bio: u.bio || TAGLINE,
+      avatarUrl: u.avatarUrl || `https://github.com/${u.login}.png?size=240`,
       followers: u.followers.totalCount, repos: u.publicRepos.totalCount,
       stars: nodes.reduce((s, r) => s + r.stargazerCount, 0),
       contributions: cal.totalContributions,
@@ -159,17 +160,11 @@ function heroSvg(d) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.name)} profile">
 ${auroraDefs('h')}
 ${auroraFrame(W, H, 'h')}
+  <defs><clipPath id="avc"><circle cx="108" cy="120" r="51"/></clipPath></defs>
   <circle cx="108" cy="120" r="56" fill="#0b111c" stroke="#5ba4ff" stroke-width="3" filter="url(#hglow)"/>
-  <clipPath id="avc"><circle cx="108" cy="120" r="50"/></clipPath>
-  <g clip-path="url(#avc)" transform="translate(58,70) scale(1.43)">
-    <rect width="70" height="70" fill="#f6f4ee"/>
-    <g fill="#d4a95a">
-      <rect x="10" y="12" width="12" height="12"/><rect x="48" y="12" width="12" height="12"/>
-      <rect x="22" y="24" width="12" height="12"/><rect x="34" y="24" width="14" height="12"/>
-      <rect x="10" y="36" width="12" height="12"/><rect x="28" y="36" width="14" height="14"/><rect x="48" y="36" width="12" height="12"/>
-      <rect x="22" y="48" width="12" height="12"/><rect x="42" y="50" width="18" height="10"/>
-    </g>
-  </g>
+  ${u.avatarDataUri
+    ? `<image href="${u.avatarDataUri}" x="57" y="69" width="102" height="102" preserveAspectRatio="xMidYMid slice" clip-path="url(#avc)"/>`
+    : `<g clip-path="url(#avc)"><g transform="translate(57,69) scale(1.46)"><rect width="70" height="70" fill="#f6f4ee"/><g fill="#d4a95a"><rect x="10" y="12" width="12" height="12"/><rect x="48" y="12" width="12" height="12"/><rect x="22" y="24" width="12" height="12"/><rect x="34" y="24" width="14" height="12"/><rect x="10" y="36" width="12" height="12"/><rect x="28" y="36" width="14" height="14"/><rect x="48" y="36" width="12" height="12"/><rect x="22" y="48" width="12" height="12"/><rect x="42" y="50" width="18" height="10"/></g></g></g>`}
   <text x="196" y="68" class="mono" font-size="12" font-weight="700" letter-spacing="4" fill="#8ba2c2">@${esc(u.login.toLowerCase())}</text>
   <path d="M325 65 Q400 50 475 68" fill="none" stroke="#5ba4ff" stroke-opacity=".5" stroke-width="1.5"/>
   <text x="196" y="114" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#ffffff">${esc(u.name)}</text>
@@ -357,8 +352,20 @@ function buildReadme(d) {
 `;
 }
 
+async function fetchAvatarDataUri(url) {
+  if (!url || FIXTURE) return null;
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'aurora-profile-builder' } });
+    if (!r.ok) return null;
+    const mime = (r.headers.get('content-type') || 'image/png').split(';')[0];
+    const b64 = Buffer.from(await r.arrayBuffer()).toString('base64');
+    return `data:${mime};base64,${b64}`;
+  } catch { return null; }
+}
+
 mkdirSync('assets', { recursive: true });
 const data = normalize(await load());
+data.user.avatarDataUri = await fetchAvatarDataUri(data.user.avatarUrl);
 writeFileSync('data.json', JSON.stringify(data));
 writeFileSync('assets/hero-card.svg', heroSvg(data));
 writeFileSync('assets/projects-card.svg', projectsSvg(data));
