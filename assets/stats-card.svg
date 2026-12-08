@@ -44,7 +44,7 @@
 <g transform="translate(458,200)">
       <rect width="400" height="88" rx="14" fill="#080d16" stroke="#4ade80" stroke-opacity=".45"/>
       <text x="18" y="25" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#4ade80">ENGINEERING SIGNAL</text>
-      <text x="382" y="25" class="mono" font-size="10.5" fill="#9db0ca" text-anchor="end">228+ Commits</text>
+      <text x="382" y="25" class="mono" font-size="10.5" fill="#9db0ca" text-anchor="end">229+ Commits</text>
       <text x="18" y="51" class="sans" font-size="16.5" font-weight="700" fill="#ffffff">150+ LeetCode &amp; Full-Stack</text>
       <text x="18" y="72" class="mono" font-size="11.5" fill="#a8b8ce">Systems fundamentals, Front-End &amp; 23 public repos</text>
     </g>
