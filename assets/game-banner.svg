@@ -314,9 +314,11 @@
 <rect x="810.0" y="143.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="810.0" y="166" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="810.0" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="810.0" y="211" width="17" height="17" rx="4" fill="#111822"/>
+<rect x="810.0" y="211" width="17" height="17" rx="4" fill="#7cf288"/>
+<rect x="817.0" y="218.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
 <rect x="832.5" y="76" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="832.5" y="98.5" width="17" height="17" rx="4" fill="#111822"/>
+<rect x="832.5" y="98.5" width="17" height="17" rx="4" fill="#3ec45a"/>
+<rect x="839.5" y="105.5" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
 <rect x="832.5" y="121" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="143.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="166" width="17" height="17" rx="4" fill="#111822"/>
@@ -324,6 +326,7 @@
 <rect x="832.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <circle cx="638.5" cy="107.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.8s" repeatCount="indefinite"/></circle>
 <circle cx="818.5" cy="107.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="818.5" cy="219.5" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
 <rect x="121.0" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -112.0;0 -112.0" keyTimes="0;0.03;0.062;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.03;0.031;0.062;0.063;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="206.4" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -180.0;0 -180.0" keyTimes="0;0.0873;0.1193;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0873;0.0883;0.1193;0.1203;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="291.7" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -180.0;0 -180.0" keyTimes="0;0.1447;0.1767;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1447;0.1457;0.1767;0.1777;1" dur="16s" repeatCount="indefinite"/></rect>
