@@ -322,7 +322,7 @@
 <rect x="832.5" y="121" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="143.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="166" width="17" height="17" rx="4" fill="#17492b"/>
-<rect x="832.5" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
+<rect x="832.5" y="188.5" width="17" height="17" rx="4" fill="#267c40"/>
 <rect x="832.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <circle cx="638.5" cy="107.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.8s" repeatCount="indefinite"/></circle>
 <circle cx="818.5" cy="107.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
