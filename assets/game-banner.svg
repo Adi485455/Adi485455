@@ -177,7 +177,7 @@
 <rect x="382.5" y="166" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="382.5" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="382.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="405.0" y="76" width="17" height="17" rx="4" fill="#267c40"/>
+<rect x="405.0" y="76" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="405.0" y="98.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="405.0" y="121" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="405.0" y="143.5" width="17" height="17" rx="4" fill="#17492b"/>
@@ -199,13 +199,13 @@
 <rect x="450.0" y="188.5" width="17" height="17" rx="4" fill="#17492b"><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.2913;0.2933;0.3913;0.4213;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="450.0" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="472.5" y="76" width="17" height="17" rx="4" fill="#17492b"/>
-<rect x="472.5" y="98.5" width="17" height="17" rx="4" fill="#267c40"/>
+<rect x="472.5" y="98.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="472.5" y="121" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="472.5" y="143.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="472.5" y="166" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="472.5" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="472.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="495.0" y="76" width="17" height="17" rx="4" fill="#267c40"/>
+<rect x="495.0" y="76" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="495.0" y="98.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="495.0" y="121" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="495.0" y="143.5" width="17" height="17" rx="4" fill="#111822"/>
@@ -234,8 +234,7 @@
 <rect x="562.5" y="188.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="562.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="585.0" y="76" width="17" height="17" rx="4" fill="#267c40"/>
-<rect x="585.0" y="98.5" width="17" height="17" rx="4" fill="#3ec45a"/>
-<rect x="592.0" y="105.5" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="585.0" y="98.5" width="17" height="17" rx="4" fill="#267c40"/>
 <rect x="585.0" y="121" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="585.0" y="143.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="585.0" y="166" width="17" height="17" rx="4" fill="#111822"/>
@@ -291,14 +290,12 @@
 <rect x="742.5" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="742.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="765.0" y="76" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="765.0" y="98.5" width="17" height="17" rx="4" fill="#3ec45a"/>
-<rect x="772.0" y="105.5" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="765.0" y="98.5" width="17" height="17" rx="4" fill="#267c40"/>
 <rect x="765.0" y="121" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="765.0" y="143.5" width="17" height="17" rx="4" fill="#17492b"/>
 <rect x="765.0" y="166" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="765.0" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="765.0" y="211" width="17" height="17" rx="4" fill="#3ec45a"/>
-<rect x="772.0" y="218.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="765.0" y="211" width="17" height="17" rx="4" fill="#267c40"/>
 <rect x="787.5" y="76" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="787.5" y="98.5" width="17" height="17" rx="4" fill="#267c40"/>
 <rect x="787.5" y="121" width="17" height="17" rx="4" fill="#111822"/>
@@ -307,14 +304,19 @@
 <rect x="787.5" y="188.5" width="17" height="17" rx="4" fill="#7cf288"><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.5207;0.5227;0.6207;0.6507;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="794.5" y="195.5" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
 <rect x="787.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="810.0" y="76" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="810.0" y="98.5" width="17" height="17" rx="4" fill="#17492b"/>
-<rect x="810.0" y="121" width="17" height="17" rx="4" fill="#267c40"/>
+<rect x="810.0" y="76" width="17" height="17" rx="4" fill="#7cf288"/>
+<rect x="817.0" y="83.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="810.0" y="98.5" width="17" height="17" rx="4" fill="#7cf288"/>
+<rect x="817.0" y="105.5" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="810.0" y="121" width="17" height="17" rx="4" fill="#7cf288"/>
+<rect x="817.0" y="128.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
 <rect x="810.0" y="143.5" width="17" height="17" rx="4" fill="#17492b"/>
-<rect x="810.0" y="166" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="810.0" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="810.0" y="211" width="17" height="17" rx="4" fill="#111822"/>
-<rect x="832.5" y="76" width="17" height="17" rx="4" fill="#111822"/>
+<rect x="810.0" y="166" width="17" height="17" rx="4" fill="#3ec45a"/>
+<rect x="817.0" y="173.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
+<rect x="810.0" y="188.5" width="17" height="17" rx="4" fill="#17492b"/>
+<rect x="810.0" y="211" width="17" height="17" rx="4" fill="#17492b"/>
+<rect x="832.5" y="76" width="17" height="17" rx="4" fill="#7cf288"/>
+<rect x="839.5" y="83.0" width="3" height="3" fill="#e6ffeb" opacity=".75"/>
 <rect x="832.5" y="98.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="121" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="143.5" width="17" height="17" rx="4" fill="#111822"/>
@@ -322,6 +324,10 @@
 <rect x="832.5" y="188.5" width="17" height="17" rx="4" fill="#111822"/>
 <rect x="832.5" y="211" width="17" height="17" rx="4" fill="#111822"/>
 <circle cx="796.0" cy="197.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="1.8s" repeatCount="indefinite"/></circle>
+<circle cx="818.5" cy="84.5" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="818.5" cy="107.0" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="818.5" cy="129.5" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="841.0" cy="84.5" r="13" fill="none" stroke="#4ade80" stroke-width="1.8" filter="url(#aglow)"><animate attributeName="opacity" values=".3;.85;.3" dur="2.8s" repeatCount="indefinite"/></circle>
 <rect x="121.0" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -134.5;0 -134.5" keyTimes="0;0.03;0.062;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.03;0.031;0.062;0.063;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="206.4" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -180.0;0 -180.0" keyTimes="0;0.0873;0.1193;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0873;0.0883;0.1193;0.1203;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="291.7" y="250" width="3.2" height="16" rx="1.6" fill="#7cf2ff" filter="url(#aglow)" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -180.0;0 -180.0" keyTimes="0;0.1447;0.1767;1" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1447;0.1457;0.1767;0.1777;1" dur="16s" repeatCount="indefinite"/></rect>
